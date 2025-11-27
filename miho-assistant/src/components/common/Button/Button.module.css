@@ -1,0 +1,238 @@
+/* ========================================
+   Button Component - CSS Module
+   Miho Assistant Design System
+   ======================================== */
+
+.button {
+  --btn-bg: transparent;
+  --btn-color: #ffffff;
+  --btn-border: transparent;
+  --btn-shadow: none;
+  --btn-hover-bg: transparent;
+  --btn-hover-shadow: none;
+  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid var(--btn-border);
+  border-radius: 10px;
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  box-shadow: var(--btn-shadow);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.button:hover::before {
+  opacity: 1;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.button:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* ==================== Size Variants ==================== */
+
+.sizeXs {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  gap: 0.375rem;
+}
+
+.sizeSm {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  border-radius: 8px;
+}
+
+.sizeMd {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+.sizeLg {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9375rem;
+  border-radius: 12px;
+}
+
+.sizeXl {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  border-radius: 14px;
+  gap: 0.625rem;
+}
+
+/* ==================== Style Variants ==================== */
+
+/* Primary - Purple Gradient */
+.variantPrimary {
+  --btn-bg: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  --btn-color: #ffffff;
+  --btn-border: rgba(139, 92, 246, 0.5);
+  --btn-shadow: 0 4px 15px rgba(139, 92, 246, 0.35);
+}
+
+.variantPrimary:hover:not(:disabled) {
+  --btn-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Secondary - Cyan */
+.variantSecondary {
+  --btn-bg: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  --btn-color: #ffffff;
+  --btn-border: rgba(6, 182, 212, 0.5);
+  --btn-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+}
+
+.variantSecondary:hover:not(:disabled) {
+  --btn-shadow: 0 6px 25px rgba(6, 182, 212, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Outline */
+.variantOutline {
+  --btn-bg: transparent;
+  --btn-color: rgba(255, 255, 255, 0.9);
+  --btn-border: rgba(255, 255, 255, 0.2);
+}
+
+.variantOutline:hover:not(:disabled) {
+  --btn-bg: rgba(255, 255, 255, 0.05);
+  --btn-border: rgba(255, 255, 255, 0.3);
+}
+
+/* Ghost */
+.variantGhost {
+  --btn-bg: transparent;
+  --btn-color: rgba(255, 255, 255, 0.7);
+  --btn-border: transparent;
+}
+
+.variantGhost:hover:not(:disabled) {
+  --btn-bg: rgba(255, 255, 255, 0.05);
+  --btn-color: #ffffff;
+}
+
+/* Danger */
+.variantDanger {
+  --btn-bg: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  --btn-color: #ffffff;
+  --btn-border: rgba(239, 68, 68, 0.5);
+  --btn-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.variantDanger:hover:not(:disabled) {
+  --btn-shadow: 0 6px 25px rgba(239, 68, 68, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Success */
+.variantSuccess {
+  --btn-bg: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  --btn-color: #ffffff;
+  --btn-border: rgba(34, 197, 94, 0.5);
+  --btn-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+.variantSuccess:hover:not(:disabled) {
+  --btn-shadow: 0 6px 25px rgba(34, 197, 94, 0.45);
+  transform: translateY(-2px);
+}
+
+/* ==================== Modifiers ==================== */
+
+.fullWidth {
+  width: 100%;
+}
+
+.rounded {
+  border-radius: 9999px;
+}
+
+.iconOnly {
+  padding: 0;
+  aspect-ratio: 1;
+}
+
+.iconOnly.sizeXs { width: 28px; }
+.iconOnly.sizeSm { width: 32px; }
+.iconOnly.sizeMd { width: 40px; }
+.iconOnly.sizeLg { width: 48px; }
+.iconOnly.sizeXl { width: 56px; }
+
+/* ==================== Loading State ==================== */
+
+.loading {
+  pointer-events: none;
+}
+
+.loading .content,
+.loading .iconLeft,
+.loading .iconRight {
+  visibility: hidden;
+}
+
+.spinner {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinnerIcon {
+  width: 1.25em;
+  height: 1.25em;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== Icons ==================== */
+
+.iconLeft,
+.iconRight {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.1em;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+}

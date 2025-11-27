@@ -1,0 +1,51 @@
+/* ========================================
+   Unauthorized Page Styles
+   ======================================== */
+
+.unauthorized-page {
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+.unauthorized-container {
+  max-width: 480px;
+  padding: var(--spacing-3xl);
+  text-align: center;
+  border-radius: var(--radius-2xl);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.unauthorized-icon {
+  font-size: 5rem;
+  margin-bottom: var(--spacing-lg);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.unauthorized-title {
+  font-size: var(--font-size-3xl);
+  margin-bottom: var(--spacing-md);
+  color: var(--color-error);
+}
+
+.unauthorized-message {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.unauthorized-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+@media (min-width: 480px) {
+  .unauthorized-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+

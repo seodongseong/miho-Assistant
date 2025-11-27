@@ -1,0 +1,87 @@
+/* ========================================
+   Container Component - CSS Module
+   Miho Assistant Design System
+   ======================================== */
+
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==================== Size Variants ==================== */
+
+.sizeSm {
+  max-width: 640px;
+}
+
+.sizeMd {
+  max-width: 768px;
+}
+
+.sizeLg {
+  max-width: 1024px;
+}
+
+.sizeXl {
+  max-width: 1280px;
+}
+
+.sizeFull {
+  max-width: 100%;
+}
+
+/* ==================== Horizontal Padding ==================== */
+
+.paddingXNone {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.paddingXSm {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.paddingXMd {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.paddingXLg {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* ==================== Vertical Padding ==================== */
+
+.paddingYNone {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.paddingYSm {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.paddingYMd {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.paddingYLg {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.paddingYXl {
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+}
+
+/* ==================== Modifiers ==================== */
+
+.centered {
+  text-align: center;
+}

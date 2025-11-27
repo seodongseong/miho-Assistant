@@ -1,0 +1,114 @@
+/* ========================================
+   Stack Component - CSS Module
+   Miho Assistant Design System
+   ======================================== */
+
+.stack {
+  display: flex;
+}
+
+/* ==================== Direction ==================== */
+
+.directionRow {
+  flex-direction: row;
+}
+
+.directionColumn {
+  flex-direction: column;
+}
+
+/* ==================== Justify (Main Axis) ==================== */
+
+.justifyStart {
+  justify-content: flex-start;
+}
+
+.justifyCenter {
+  justify-content: center;
+}
+
+.justifyEnd {
+  justify-content: flex-end;
+}
+
+.justifyBetween {
+  justify-content: space-between;
+}
+
+.justifyAround {
+  justify-content: space-around;
+}
+
+.justifyEvenly {
+  justify-content: space-evenly;
+}
+
+/* ==================== Align (Cross Axis) ==================== */
+
+.alignStart {
+  align-items: flex-start;
+}
+
+.alignCenter {
+  align-items: center;
+}
+
+.alignEnd {
+  align-items: flex-end;
+}
+
+.alignStretch {
+  align-items: stretch;
+}
+
+.alignBaseline {
+  align-items: baseline;
+}
+
+/* ==================== Gap ==================== */
+
+.gapNone {
+  gap: 0;
+}
+
+.gapXs {
+  gap: 0.25rem;
+}
+
+.gapSm {
+  gap: 0.5rem;
+}
+
+.gapMd {
+  gap: 1rem;
+}
+
+.gapLg {
+  gap: 1.5rem;
+}
+
+.gapXl {
+  gap: 2rem;
+}
+
+.gap2xl {
+  gap: 3rem;
+}
+
+/* ==================== Modifiers ==================== */
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.inline {
+  display: inline-flex;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.fullHeight {
+  height: 100%;
+}

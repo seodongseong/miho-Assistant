@@ -1,0 +1,234 @@
+/* ========================================
+   Input Component - CSS Module
+   ======================================== */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+/* ==================== Label ==================== */
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.2s ease;
+}
+
+.wrapper.focused .label {
+  color: #a78bfa;
+}
+
+.wrapper.hasError .label {
+  color: #f87171;
+}
+
+.wrapper.hasSuccess .label {
+  color: #4ade80;
+}
+
+.required {
+  color: #ec4899;
+  margin-left: 0.25rem;
+}
+
+/* ==================== Input Container ==================== */
+.inputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* ==================== Input Field ==================== */
+.input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.input:focus {
+  outline: none;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Size Variants */
+.sizeSm {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.sizeMd {
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.sizeLg {
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+}
+
+/* With Icons */
+.hasLeftIcon {
+  padding-left: 2.75rem;
+}
+
+.hasRightIcon {
+  padding-right: 2.75rem;
+}
+
+/* ==================== Icons ==================== */
+.iconLeft,
+.iconRight {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+  transition: color 0.2s ease;
+  font-size: 1rem;
+}
+
+.iconLeft {
+  left: 0.875rem;
+}
+
+.iconRight {
+  right: 0.875rem;
+}
+
+.wrapper.focused .iconLeft,
+.wrapper.focused .iconRight {
+  color: #a78bfa;
+}
+
+/* ==================== Success Icon ==================== */
+.successIcon {
+  position: absolute;
+  right: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-radius: 50%;
+  animation: scaleIn 0.2s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ==================== Password Toggle ==================== */
+.passwordToggle {
+  position: absolute;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.passwordToggle:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ==================== Error State ==================== */
+.wrapper.hasError .input {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.wrapper.hasError .input:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.wrapper.hasError .iconLeft,
+.wrapper.hasError .iconRight {
+  color: #f87171;
+}
+
+/* ==================== Success State ==================== */
+.wrapper.hasSuccess .input {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.05);
+}
+
+.wrapper.hasSuccess .input:focus {
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+
+.wrapper.hasSuccess .iconLeft {
+  color: #4ade80;
+}
+
+/* ==================== Messages ==================== */
+.errorMessage {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: #f87171;
+  animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.errorMessage::before {
+  content: '⚠';
+}
+
+.hintMessage {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ==================== Disabled State ==================== */
+.wrapper.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}

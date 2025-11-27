@@ -1,0 +1,185 @@
+/* ========================================
+   RoadmapTimeline Component Styles
+   ======================================== */
+
+.roadmap-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  position: relative;
+}
+
+.roadmap-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--spacing-lg);
+  animation: fadeIn 0.6s ease-out both;
+}
+
+/* Timeline Connector */
+.roadmap-item__connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.roadmap-item__node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  background: var(--color-background-secondary);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  z-index: 1;
+  transition: all var(--transition-normal);
+}
+
+.roadmap-item__line {
+  position: absolute;
+  top: 40px;
+  width: 2px;
+  height: calc(100% + var(--spacing-lg));
+  background: linear-gradient(180deg, var(--color-border), transparent);
+}
+
+/* Status-based node styling */
+.roadmap-item--completed .roadmap-item__node {
+  color: var(--color-success);
+  background: rgba(16, 185, 129, 0.15);
+  border-color: var(--color-success);
+}
+
+.roadmap-item--in-progress .roadmap-item__node {
+  color: var(--color-primary);
+  background: var(--color-primary-glow);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 20px var(--color-primary-glow);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.roadmap-item--upcoming .roadmap-item__node {
+  color: var(--color-text-muted);
+  background: var(--color-background-tertiary);
+  border-color: var(--color-border);
+}
+
+/* Content */
+.roadmap-item__content {
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  transition: all var(--transition-normal);
+}
+
+.roadmap-item__content:hover {
+  transform: translateX(8px);
+  box-shadow: var(--shadow-md);
+}
+
+.roadmap-item--in-progress .roadmap-item__content {
+  border-color: var(--color-primary);
+}
+
+.roadmap-item__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.roadmap-item__phase {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.roadmap-item__status-badge {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-full);
+}
+
+.roadmap-item__status-badge.status--completed {
+  color: var(--color-success);
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.roadmap-item__status-badge.status--in-progress {
+  color: var(--color-primary);
+  background: var(--color-primary-glow);
+}
+
+.roadmap-item__status-badge.status--upcoming {
+  color: var(--color-text-muted);
+  background: var(--color-background-tertiary);
+}
+
+.roadmap-item__title {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-text-primary);
+}
+
+.roadmap-item__description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+/* Tasks List */
+.roadmap-item__tasks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  list-style: none;
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.roadmap-item__task {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  background: var(--color-background-tertiary);
+  border-radius: var(--radius-md);
+}
+
+.roadmap-item--completed .roadmap-item__task {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .roadmap-item {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .roadmap-item__connector {
+    display: none;
+  }
+
+  .roadmap-item__content {
+    border-left: 4px solid var(--color-border);
+  }
+
+  .roadmap-item--completed .roadmap-item__content {
+    border-left-color: var(--color-success);
+  }
+
+  .roadmap-item--in-progress .roadmap-item__content {
+    border-left-color: var(--color-primary);
+  }
+}
+

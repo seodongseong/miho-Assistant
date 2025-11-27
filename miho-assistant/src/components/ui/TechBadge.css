@@ -1,0 +1,86 @@
+/* ========================================
+   TechBadge Component Styles
+   ======================================== */
+
+.tech-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-background-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.tech-badge:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-md);
+}
+
+.tech-badge__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  font-size: 1.75rem;
+  background: var(--color-background-tertiary);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.tech-badge__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tech-badge__name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.tech-badge__description {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* Category Variants */
+.tech-badge--frontend:hover {
+  border-color: var(--color-secondary);
+  background: rgba(6, 182, 212, 0.05);
+}
+
+.tech-badge--frontend .tech-badge__icon {
+  background: rgba(6, 182, 212, 0.15);
+}
+
+.tech-badge--backend:hover {
+  border-color: var(--color-success);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.tech-badge--backend .tech-badge__icon {
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.tech-badge--database:hover {
+  border-color: var(--color-info);
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.tech-badge--database .tech-badge__icon {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.tech-badge--tool:hover {
+  border-color: var(--color-primary);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.tech-badge--tool .tech-badge__icon {
+  background: rgba(99, 102, 241, 0.15);
+}
+

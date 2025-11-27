@@ -1,0 +1,114 @@
+/* ========================================
+   Card Component - CSS Module
+   Miho Assistant Design System
+   ======================================== */
+
+.card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* ==================== Variants ==================== */
+
+.variantDefault {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.variantElevated {
+  background: rgba(15, 15, 35, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.variantOutlined {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.variantGlass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ==================== Padding ==================== */
+
+.paddingNone {
+  padding: 0;
+}
+
+.paddingSm {
+  padding: 1rem;
+}
+
+.paddingMd {
+  padding: 1.5rem;
+}
+
+.paddingLg {
+  padding: 2rem;
+}
+
+.paddingXl {
+  padding: 2.5rem;
+}
+
+/* ==================== States ==================== */
+
+.hoverable:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.clickable {
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.clickable:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+/* ==================== Sub-components ==================== */
+
+.header {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 1rem;
+}
+
+.body {
+  flex: 1;
+}
+
+.footer {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  margin-top: 1rem;
+}
+
+/* Reset padding when card has no padding */
+.paddingNone .header,
+.paddingNone .body,
+.paddingNone .footer {
+  padding: 1rem;
+}
+
+.paddingNone .header {
+  padding-bottom: 1rem;
+  margin-bottom: 0;
+}
+
+.paddingNone .footer {
+  padding-top: 1rem;
+  margin-top: 0;
+}

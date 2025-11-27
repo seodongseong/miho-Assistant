@@ -1,0 +1,90 @@
+/* ========================================
+   Grid Component - CSS Module
+   Miho Assistant Design System
+   ======================================== */
+
+.grid {
+  display: grid;
+}
+
+/* ==================== Base Columns ==================== */
+
+.cols1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cols5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cols6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cols12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+
+/* ==================== Responsive: SM (640px) ==================== */
+
+@media (min-width: 640px) {
+  .colsSm1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .colsSm2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .colsSm3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .colsSm4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .colsSm5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .colsSm6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* ==================== Responsive: MD (768px) ==================== */
+
+@media (min-width: 768px) {
+  .colsMd1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .colsMd2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .colsMd3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .colsMd4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .colsMd5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .colsMd6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* ==================== Responsive: LG (1024px) ==================== */
+
+@media (min-width: 1024px) {
+  .colsLg1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .colsLg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .colsLg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .colsLg4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .colsLg5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .colsLg6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* ==================== Responsive: XL (1280px) ==================== */
+
+@media (min-width: 1280px) {
+  .colsXl1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .colsXl2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .colsXl3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .colsXl4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .colsXl5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .colsXl6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* ==================== Gap ==================== */
+
+.gapNone { gap: 0; }
+.gapXs { gap: 0.25rem; }
+.gapSm { gap: 0.5rem; }
+.gapMd { gap: 1rem; }
+.gapLg { gap: 1.5rem; }
+.gapXl { gap: 2rem; }
+
+/* ==================== Align ==================== */
+
+.alignStart { align-items: start; }
+.alignCenter { align-items: center; }
+.alignEnd { align-items: end; }
+.alignStretch { align-items: stretch; }
+
+/* ==================== Grid Item Span ==================== */
+
+.item { min-width: 0; }
+
+.span1 { grid-column: span 1 / span 1; }
+.span2 { grid-column: span 2 / span 2; }
+.span3 { grid-column: span 3 / span 3; }
+.span4 { grid-column: span 4 / span 4; }
+.span5 { grid-column: span 5 / span 5; }
+.span6 { grid-column: span 6 / span 6; }
+.spanFull { grid-column: 1 / -1; }
