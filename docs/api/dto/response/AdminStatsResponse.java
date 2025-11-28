@@ -47,3 +47,4 @@ public class AdminStatsResponse {
     private final long newUsersThisMonth;
 }
 
+

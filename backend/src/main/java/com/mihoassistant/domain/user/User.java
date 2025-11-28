@@ -55,13 +55,18 @@ public class User extends BaseTimeEntity {
 
     private LocalDateTime lastLoginAt;
 
+    @Column(nullable = false)
+    @Builder.Default
+    private Integer loginCount = 0;
+
     // ==================== 비즈니스 메서드 ====================
 
     /**
-     * 마지막 로그인 시간 업데이트
+     * 로그인 시 호출 - 마지막 로그인 시간 및 카운트 업데이트
      */
-    public void updateLastLoginAt() {
+    public void recordLogin() {
         this.lastLoginAt = LocalDateTime.now();
+        this.loginCount = (this.loginCount == null ? 0 : this.loginCount) + 1;
     }
 
     /**
@@ -111,4 +116,5 @@ public class User extends BaseTimeEntity {
         return this.role == UserRole.ADMIN;
     }
 }
+
 

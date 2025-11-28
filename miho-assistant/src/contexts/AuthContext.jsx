@@ -1,5 +1,8 @@
 import { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { USER_ROLES, STORAGE_KEYS, storage } from '@constants';
+import * as authApi from '@api/authApi';
+import { getCurrentUser } from '@api/userApi';
+import { tokenManager } from '@api/axiosInstance';
 
 /**
  * 인증 컨텍스트
@@ -34,14 +37,25 @@ export function AuthProvider({ children }) {
    * 앱 초기화 시 저장된 인증 정보 복원
    */
   useEffect(() => {
-    const initializeAuth = () => {
+    const initializeAuth = async () => {
       try {
-        const savedUser = storage.get(STORAGE_KEYS.USER);
-        if (savedUser) {
-          setCurrentUser(savedUser);
+        // 토큰이 있으면 서버에서 사용자 정보 조회
+        if (tokenManager.hasToken()) {
+          const response = await getCurrentUser();
+          const userData = response.data;
+          setCurrentUser(userData);
+          storage.set(STORAGE_KEYS.USER, userData);
+        } else {
+          // 토큰이 없으면 로컬 스토리지에서 복원 시도
+          const savedUser = storage.get(STORAGE_KEYS.USER);
+          if (savedUser) {
+            setCurrentUser(savedUser);
+          }
         }
       } catch (error) {
         console.error('인증 정보 복원 실패:', error);
+        // 토큰이 유효하지 않으면 모두 삭제
+        tokenManager.clearTokens();
         storage.remove(STORAGE_KEYS.USER);
       } finally {
         setIsAuthLoading(false);
@@ -53,63 +67,49 @@ export function AuthProvider({ children }) {
 
   /**
    * 로그인 처리
-   * TODO: Phase 4에서 실제 API 호출로 대체 예정
+   * 실제 백엔드 API 호출
    */
   const login = async ({ email, password }) => {
-    // 개발용 Mock 로그인 로직
-    const mockUsers = {
-      'admin@miho.com': {
-        id: 1,
-        email: 'admin@miho.com',
-        nickname: '관리자',
-        role: USER_ROLES.ADMIN,
-        status: 'ACTIVE',
-      },
-      'user@miho.com': {
-        id: 2,
-        email: 'user@miho.com',
-        nickname: '일반사용자',
-        role: USER_ROLES.USER,
-        status: 'ACTIVE',
-      },
-    };
-
-    if (mockUsers[email] && password === 'password') {
-      const user = mockUsers[email];
+    try {
+      const { user } = await authApi.login({ email, password });
       setCurrentUser(user);
       storage.set(STORAGE_KEYS.USER, user);
       return user;
+    } catch (error) {
+      const errorMessage = error.message || '로그인에 실패했습니다.';
+      throw new Error(errorMessage);
     }
-
-    throw new Error('이메일 또는 비밀번호가 올바르지 않습니다.');
   };
 
   /**
    * 로그아웃 처리
    */
   const logout = async () => {
-    setCurrentUser(null);
-    storage.remove(STORAGE_KEYS.USER);
-    storage.remove(STORAGE_KEYS.ACCESS_TOKEN);
-    storage.remove(STORAGE_KEYS.REFRESH_TOKEN);
+    try {
+      await authApi.logout();
+    } catch (error) {
+      console.warn('로그아웃 API 호출 실패:', error);
+    } finally {
+      setCurrentUser(null);
+      storage.remove(STORAGE_KEYS.USER);
+      tokenManager.clearTokens();
+    }
   };
 
   /**
    * 회원가입 처리
-   * TODO: Phase 4에서 실제 API 호출로 대체 예정
+   * 실제 백엔드 API 호출
    */
   const signup = async ({ email, password, nickname }) => {
-    const newUser = {
-      id: Date.now(),
-      email,
-      nickname,
-      role: USER_ROLES.USER,
-      status: 'ACTIVE',
-    };
-
-    setCurrentUser(newUser);
-    storage.set(STORAGE_KEYS.USER, newUser);
-    return newUser;
+    try {
+      const { user } = await authApi.signup({ email, password, nickname });
+      setCurrentUser(user);
+      storage.set(STORAGE_KEYS.USER, user);
+      return user;
+    } catch (error) {
+      const errorMessage = error.message || '회원가입에 실패했습니다.';
+      throw new Error(errorMessage);
+    }
   };
 
   /**

@@ -35,6 +35,7 @@ import java.time.LocalDateTime;
 public class ApiResponse<T> {
 
     private final boolean success;
+    private final String message;
     private final T data;
     private final ErrorDetail error;
     private final LocalDateTime timestamp;
@@ -42,18 +43,27 @@ public class ApiResponse<T> {
     // ==================== 성공 응답 ====================
 
     public static <T> ApiResponse<T> success(T data) {
-        return new ApiResponse<>(true, data, null, LocalDateTime.now());
+        return new ApiResponse<>(true, null, data, null, LocalDateTime.now());
+    }
+
+    public static <T> ApiResponse<T> success(String message, T data) {
+        return new ApiResponse<>(true, message, data, null, LocalDateTime.now());
     }
 
     public static ApiResponse<Void> success() {
-        return new ApiResponse<>(true, null, null, LocalDateTime.now());
+        return new ApiResponse<>(true, null, null, null, LocalDateTime.now());
+    }
+
+    public static ApiResponse<Void> success(String message) {
+        return new ApiResponse<>(true, message, null, null, LocalDateTime.now());
     }
 
     // ==================== 실패 응답 ====================
 
     public static <T> ApiResponse<T> error(ErrorCode errorCode) {
         return new ApiResponse<>(
-                false, 
+                false,
+                null,
                 null, 
                 new ErrorDetail(errorCode.getCode(), errorCode.getMessage()),
                 LocalDateTime.now()
@@ -62,7 +72,8 @@ public class ApiResponse<T> {
 
     public static <T> ApiResponse<T> error(ErrorCode errorCode, String customMessage) {
         return new ApiResponse<>(
-                false, 
+                false,
+                null,
                 null, 
                 new ErrorDetail(errorCode.getCode(), customMessage),
                 LocalDateTime.now()
@@ -71,7 +82,8 @@ public class ApiResponse<T> {
 
     public static <T> ApiResponse<T> error(String code, String message) {
         return new ApiResponse<>(
-                false, 
+                false,
+                null,
                 null, 
                 new ErrorDetail(code, message),
                 LocalDateTime.now()
@@ -87,4 +99,5 @@ public class ApiResponse<T> {
         private final String message;
     }
 }
+
 

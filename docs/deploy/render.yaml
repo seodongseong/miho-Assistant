@@ -58,3 +58,4 @@ databases:
     plan: free
     ipAllowList: []  # 모든 IP 허용 (Render 내부만 접근)
 
+

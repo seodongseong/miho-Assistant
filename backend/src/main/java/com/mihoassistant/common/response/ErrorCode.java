@@ -38,14 +38,25 @@ public enum ErrorCode {
     DUPLICATE_NICKNAME("USER_003", "이미 사용 중인 닉네임입니다.", HttpStatus.CONFLICT),
     INVALID_PASSWORD("USER_004", "현재 비밀번호가 올바르지 않습니다.", HttpStatus.BAD_REQUEST),
     SAME_PASSWORD("USER_005", "새 비밀번호는 현재 비밀번호와 달라야 합니다.", HttpStatus.BAD_REQUEST),
+    INACTIVE_USER("USER_006", "비활성화된 계정입니다.", HttpStatus.FORBIDDEN),
 
     // ==================== 관리자 (ADMIN) ====================
     CANNOT_MODIFY_SELF("ADMIN_001", "자신의 계정은 수정할 수 없습니다.", HttpStatus.BAD_REQUEST),
     CANNOT_DELETE_ADMIN("ADMIN_002", "관리자 계정은 삭제할 수 없습니다.", HttpStatus.BAD_REQUEST),
-    LAST_ADMIN_CANNOT_CHANGE("ADMIN_003", "마지막 관리자의 권한은 변경할 수 없습니다.", HttpStatus.BAD_REQUEST);
+    LAST_ADMIN_CANNOT_CHANGE("ADMIN_003", "마지막 관리자의 권한은 변경할 수 없습니다.", HttpStatus.BAD_REQUEST),
+
+    // ==================== Google Calendar (GOOGLE) ====================
+    GOOGLE_CALENDAR_NOT_LINKED("GOOGLE_001", "Google 캘린더가 연동되지 않았습니다. 먼저 연동해주세요.", HttpStatus.BAD_REQUEST),
+    GOOGLE_TOKEN_EXPIRED("GOOGLE_002", "Google 인증이 만료되었습니다. 다시 연동해주세요.", HttpStatus.UNAUTHORIZED),
+    GOOGLE_CALENDAR_API_ERROR("GOOGLE_003", "Google Calendar API 호출 중 오류가 발생했습니다.", HttpStatus.INTERNAL_SERVER_ERROR),
+    GOOGLE_AUTH_FAILED("GOOGLE_004", "Google 인증에 실패했습니다.", HttpStatus.UNAUTHORIZED),
+    GOOGLE_OAUTH_NOT_LINKED("GOOGLE_005", "Google 계정이 연동되지 않았습니다.", HttpStatus.BAD_REQUEST),
+    GOOGLE_OAUTH_TOKEN_NOT_FOUND("GOOGLE_006", "Google 토큰을 찾을 수 없습니다. 다시 연동해주세요.", HttpStatus.UNAUTHORIZED),
+    GOOGLE_API_CALL_FAILED("GOOGLE_007", "Google API 호출에 실패했습니다.", HttpStatus.INTERNAL_SERVER_ERROR);
 
     private final String code;
     private final String message;
     private final HttpStatus httpStatus;
 }
+
 

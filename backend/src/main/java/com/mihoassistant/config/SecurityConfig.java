@@ -62,13 +62,13 @@ public class SecurityConfig {
      * 인증 없이 접근 가능한 Auth API
      */
     private static final String[] AUTH_WHITELIST = {
-            "/api/v1/auth/signup",
-            "/api/v1/auth/login",
-            "/api/v1/auth/refresh",
-            "/api/v1/auth/check-email",
-            "/api/v1/auth/check-nickname",
-            "/api/v1/auth/forgot-password",
-            "/api/v1/auth/reset-password"
+            "/api/auth/signup",
+            "/api/auth/login",
+            "/api/auth/refresh",
+            "/api/auth/check-email",
+            "/api/auth/check-nickname",
+            "/api/auth/forgot-password",
+            "/api/auth/reset-password"
     };
 
     /**
@@ -83,6 +83,13 @@ public class SecurityConfig {
             "/webjars/**",
             "/actuator/health",
             "/actuator/info"
+    };
+
+    /**
+     * OAuth2 관련 엔드포인트 (Google 캘린더 연동용)
+     */
+    private static final String[] OAUTH2_WHITELIST = {
+            "/api/google/oauth2/callback"  // Google OAuth2 콜백 (인증 없이 접근 가능해야 함)
     };
 
     /**
@@ -117,9 +124,9 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
                 // ===== 세션 정책 =====
-                // Stateless (서버에 세션 저장 안함)
+                // OAuth2 플로우를 위해 세션 사용 (IF_REQUIRED)
                 .sessionManagement(session -> 
-                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                        session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
 
                 // ===== H2 Console iframe 허용 (개발용) =====
                 .headers(headers -> 
@@ -138,6 +145,7 @@ public class SecurityConfig {
                         .requestMatchers(AUTH_WHITELIST).permitAll()
                         .requestMatchers(DEV_WHITELIST).permitAll()
                         .requestMatchers(STATIC_RESOURCES).permitAll()
+                        .requestMatchers(OAUTH2_WHITELIST).permitAll()
                         
                         // OPTIONS 요청 허용 (CORS preflight)
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
@@ -145,10 +153,13 @@ public class SecurityConfig {
                         // ===== API 권한 설정 =====
                         
                         // Admin API - ADMIN 역할 필수
-                        .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         
                         // Users API - USER 이상 역할 필수
-                        .requestMatchers("/api/v1/users/**").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/api/users/**").hasAnyRole("USER", "ADMIN")
+                        
+                        // Google Calendar API - 인증된 사용자만
+                        .requestMatchers("/api/google/calendar/**").authenticated()
                         
                         // 그 외 모든 요청 - 인증 필요
                         .anyRequest().authenticated()
@@ -232,4 +243,5 @@ public class SecurityConfig {
         return authenticationConfiguration.getAuthenticationManager();
     }
 }
+
 

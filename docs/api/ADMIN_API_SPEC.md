@@ -205,3 +205,4 @@ GET /api/admin/users?page=0&size=10&search=test&status=ACTIVE&sort=createdAt,des
 | 404 | USER_NOT_FOUND | 사용자를 찾을 수 없음 |
 | 409 | CANNOT_CHANGE_OWN_STATUS | 본인 상태 변경 불가 |
 
+

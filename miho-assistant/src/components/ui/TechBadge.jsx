@@ -26,3 +26,4 @@ function TechBadge({ icon, name, category = 'tool', description }) {
 
 export default TechBadge;
 
+

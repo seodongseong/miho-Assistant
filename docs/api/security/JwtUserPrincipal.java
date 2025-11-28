@@ -64,3 +64,4 @@ public class JwtUserPrincipal implements Principal {
     }
 }
 
+

@@ -29,14 +29,15 @@ export const signup = async ({ email, password, nickname }) => {
     nickname,
   });
 
-  // 회원가입 성공 시 자동 로그인 (토큰 저장)
-  const { accessToken, refreshToken, user } = response.data;
+  // 백엔드 응답: { success, message, data: { id, email, nickname, role, status, accessToken, refreshToken } }
+  const authData = response.data.data;
+  const { accessToken, refreshToken, ...userData } = authData;
   
   if (accessToken) {
     tokenManager.setTokens({ accessToken, refreshToken });
   }
 
-  return { user, accessToken, refreshToken };
+  return { user: userData, accessToken, refreshToken };
 };
 
 /**
@@ -52,12 +53,14 @@ export const login = async ({ email, password }) => {
     password,
   });
 
-  const { accessToken, refreshToken, user } = response.data;
+  // 백엔드 응답: { success, message, data: { id, email, nickname, role, status, accessToken, refreshToken } }
+  const authData = response.data.data;
+  const { accessToken, refreshToken, ...userData } = authData;
   
   // 토큰 저장
   tokenManager.setTokens({ accessToken, refreshToken });
 
-  return { user, accessToken, refreshToken };
+  return { user: userData, accessToken, refreshToken };
 };
 
 /**
@@ -112,7 +115,8 @@ export const checkEmailAvailability = async (email) => {
     params: { email },
   });
   
-  return response.data.available;
+  // 백엔드 응답: { success, message, data: boolean }
+  return response.data.data;
 };
 
 /**
@@ -125,7 +129,8 @@ export const checkNicknameAvailability = async (nickname) => {
     params: { nickname },
   });
   
-  return response.data.available;
+  // 백엔드 응답: { success, message, data: boolean }
+  return response.data.data;
 };
 
 /**
@@ -145,4 +150,5 @@ export default {
   checkNicknameAvailability,
   isAuthenticated,
 };
+
 

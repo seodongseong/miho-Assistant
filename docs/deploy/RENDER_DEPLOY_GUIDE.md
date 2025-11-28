@@ -601,3 +601,4 @@ JAVA_TOOL_OPTIONS=-Xmx512m -Xms256m
 - [ ] 프론트엔드 API URL 업데이트
 - [ ] CORS 설정 확인
 
+

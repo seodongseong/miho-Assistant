@@ -38,3 +38,14 @@ export {
   getStats,
 } from './adminApi';
 
+// Google Calendar API
+export { default as googleCalendarApi } from './googleCalendarApi';
+export {
+  getGoogleCalendarStatus,
+  getGoogleAuthUrl,
+  startGoogleCalendarAuth,
+  getGoogleCalendarEvents,
+  disconnectGoogleCalendar,
+  formatDateTime,
+  formatEventDuration,
+} from './googleCalendarApi';

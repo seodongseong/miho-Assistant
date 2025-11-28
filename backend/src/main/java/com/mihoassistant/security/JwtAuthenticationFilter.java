@@ -86,14 +86,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
         
         // 인증 없이 접근 가능한 경로들
-        return path.startsWith("/api/v1/auth/login") ||
-               path.startsWith("/api/v1/auth/signup") ||
-               path.startsWith("/api/v1/auth/refresh") ||
-               path.startsWith("/api/v1/auth/check-") ||
+        return path.startsWith("/api/auth/login") ||
+               path.startsWith("/api/auth/signup") ||
+               path.startsWith("/api/auth/refresh") ||
+               path.startsWith("/api/auth/check-") ||
                path.startsWith("/h2-console") ||
                path.startsWith("/swagger-ui") ||
                path.startsWith("/v3/api-docs") ||
-               path.startsWith("/actuator");
+               path.startsWith("/actuator") ||
+               // OAuth2 관련 경로 제외
+               path.startsWith("/oauth2") ||
+               path.startsWith("/login/oauth2") ||
+               path.startsWith("/api/google/calendar/oauth2");
     }
 }
+
 

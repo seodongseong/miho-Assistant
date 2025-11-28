@@ -7,6 +7,7 @@ import axiosInstance from './axiosInstance';
 
 const USER_ENDPOINTS = {
   ME: '/users/me',
+  STATS: '/users/me/stats',
   UPDATE_PROFILE: '/users/me',
   UPDATE_PASSWORD: '/users/me/password',
   DELETE_ACCOUNT: '/users/me',
@@ -18,6 +19,15 @@ const USER_ENDPOINTS = {
  */
 export const getCurrentUser = async () => {
   const response = await axiosInstance.get(USER_ENDPOINTS.ME);
+  return response.data;
+};
+
+/**
+ * 사용자 통계 조회 (대시보드용)
+ * @returns {Promise<Object>} 사용자 통계 정보
+ */
+export const getUserStats = async () => {
+  const response = await axiosInstance.get(USER_ENDPOINTS.STATS);
   return response.data;
 };
 
@@ -63,8 +73,10 @@ export const deleteAccount = async (password) => {
 
 export default {
   getCurrentUser,
+  getUserStats,
   updateProfile,
   updatePassword,
   deleteAccount,
 };
+
 

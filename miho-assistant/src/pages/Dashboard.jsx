@@ -1,8 +1,16 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect, useCallback } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@contexts/AuthContext';
 import { Button } from '@components/common';
 import { ROUTES } from '@constants';
+import { getUserStats } from '@api/userApi';
+import {
+  getGoogleCalendarStatus,
+  getGoogleCalendarEvents,
+  startGoogleCalendarAuth,
+  disconnectGoogleCalendar,
+  formatEventDuration,
+} from '@api/googleCalendarApi';
 import './Dashboard.css';
 
 /**
@@ -11,20 +19,179 @@ import './Dashboard.css';
  */
 function Dashboard() {
   const { currentUser, isAdmin, logout } = useAuth();
+  const [searchParams] = useSearchParams();
   const [activeTab, setActiveTab] = useState('overview');
+  const [stats, setStats] = useState({
+    loginCount: 0,
+    joinedDays: 0,
+    lastLoginAt: null,
+  });
+  const [isLoading, setIsLoading] = useState(true);
 
-  // Mock 데이터 (나중에 API로 대체)
-  const stats = {
-    loginCount: 42,
-    joinedDays: Math.floor((new Date() - new Date('2024-01-15')) / (1000 * 60 * 60 * 24)),
-    lastLogin: '2분 전',
+  // Google Calendar 상태
+  const [googleCalendar, setGoogleCalendar] = useState({
+    isLinked: false,
+    events: [],
+    loading: false,
+    error: null,
+    statusLoading: true,
+  });
+
+  // URL 파라미터에서 Google 연동 결과 확인
+  useEffect(() => {
+    const googleLinked = searchParams.get('google_linked');
+    const googleError = searchParams.get('google_error');
+
+    if (googleLinked === 'true') {
+      setGoogleCalendar(prev => ({ ...prev, isLinked: true }));
+      // URL에서 파라미터 제거
+      window.history.replaceState({}, '', window.location.pathname);
+    } else if (googleError) {
+      setGoogleCalendar(prev => ({
+        ...prev,
+        error: `Google 연동 실패: ${googleError}`,
+      }));
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  }, [searchParams]);
+
+  // 사용자 통계 조회
+  useEffect(() => {
+    const fetchUserStats = async () => {
+      try {
+        const response = await getUserStats();
+        const statsData = response.data;
+        setStats({
+          loginCount: statsData.loginCount || 0,
+          joinedDays: statsData.joinedDays || 0,
+          lastLoginAt: statsData.lastLoginAt,
+        });
+      } catch (error) {
+        console.error('통계 조회 실패:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchUserStats();
+  }, []);
+
+  // Google Calendar 연동 상태 조회
+  useEffect(() => {
+    const checkGoogleCalendarStatus = async () => {
+      try {
+        const response = await getGoogleCalendarStatus();
+        setGoogleCalendar(prev => ({
+          ...prev,
+          isLinked: response.data?.linked || false,
+          statusLoading: false,
+        }));
+      } catch (error) {
+        console.error('Google Calendar 상태 조회 실패:', error);
+        setGoogleCalendar(prev => ({
+          ...prev,
+          isLinked: false,
+          statusLoading: false,
+        }));
+      }
+    };
+
+    checkGoogleCalendarStatus();
+  }, []);
+
+  // Google Calendar 이벤트 조회
+  const fetchGoogleCalendarEvents = useCallback(async () => {
+    if (!googleCalendar.isLinked) return;
+
+    setGoogleCalendar(prev => ({ ...prev, loading: true, error: null }));
+
+    try {
+      const response = await getGoogleCalendarEvents();
+      setGoogleCalendar(prev => ({
+        ...prev,
+        events: response.data?.events || [],
+        loading: false,
+      }));
+    } catch (error) {
+      console.error('Google Calendar 이벤트 조회 실패:', error);
+      const errorMessage = error.message || '이벤트를 불러오는데 실패했습니다.';
+      setGoogleCalendar(prev => ({
+        ...prev,
+        error: errorMessage,
+        loading: false,
+      }));
+    }
+  }, [googleCalendar.isLinked]);
+
+  // 연동 완료 시 자동으로 이벤트 조회
+  useEffect(() => {
+    if (googleCalendar.isLinked && activeTab === 'calendar') {
+      fetchGoogleCalendarEvents();
+    }
+  }, [googleCalendar.isLinked, activeTab, fetchGoogleCalendarEvents]);
+
+  // Google Calendar 연동 시작
+  const handleGoogleConnect = async () => {
+    try {
+      setGoogleCalendar(prev => ({ ...prev, loading: true, error: null }));
+      await startGoogleCalendarAuth();
+    } catch (error) {
+      console.error('Google 연동 시작 실패:', error);
+      setGoogleCalendar(prev => ({
+        ...prev,
+        error: 'Google 연동을 시작할 수 없습니다.',
+        loading: false,
+      }));
+    }
+  };
+
+  // Google Calendar 연동 해제
+  const handleGoogleDisconnect = async () => {
+    if (!window.confirm('Google 캘린더 연동을 해제하시겠습니까?')) return;
+
+    try {
+      setGoogleCalendar(prev => ({ ...prev, loading: true }));
+      await disconnectGoogleCalendar();
+      setGoogleCalendar(prev => ({
+        ...prev,
+        isLinked: false,
+        events: [],
+        loading: false,
+        error: null,
+      }));
+    } catch (error) {
+      console.error('Google 연동 해제 실패:', error);
+      setGoogleCalendar(prev => ({
+        ...prev,
+        error: '연동 해제에 실패했습니다.',
+        loading: false,
+      }));
+    }
+  };
+
+  // 마지막 로그인 시간 포맷
+  const formatLastLogin = (lastLoginAt) => {
+    if (!lastLoginAt) return '정보 없음';
+    
+    const lastLogin = new Date(lastLoginAt);
+    const now = new Date();
+    const diffMinutes = Math.floor((now - lastLogin) / (1000 * 60));
+    
+    if (diffMinutes < 1) return '방금 전';
+    if (diffMinutes < 60) return `${diffMinutes}분 전`;
+    
+    const diffHours = Math.floor(diffMinutes / 60);
+    if (diffHours < 24) return `${diffHours}시간 전`;
+    
+    const diffDays = Math.floor(diffHours / 24);
+    if (diffDays < 7) return `${diffDays}일 전`;
+    
+    return lastLogin.toLocaleDateString('ko-KR');
   };
 
   const recentActivities = [
-    { id: 1, type: 'login', message: '로그인 성공', time: '방금 전', icon: '🔐' },
-    { id: 2, type: 'profile', message: '프로필 조회', time: '5분 전', icon: '👤' },
-    { id: 3, type: 'login', message: '로그인 성공', time: '어제', icon: '🔐' },
-    { id: 4, type: 'signup', message: '회원가입 완료', time: '2024-01-15', icon: '🎉' },
+    { id: 1, type: 'login', message: '로그인 성공', time: formatLastLogin(stats.lastLoginAt), icon: '🔐' },
+    { id: 2, type: 'profile', message: '프로필 조회', time: '최근', icon: '👤' },
   ];
 
   const quickActions = [
@@ -85,6 +252,14 @@ function Dashboard() {
             개요
           </button>
           <button 
+            className={`tab-btn ${activeTab === 'calendar' ? 'active' : ''}`}
+            onClick={() => setActiveTab('calendar')}
+          >
+            <span className="tab-icon">📅</span>
+            캘린더
+            {googleCalendar.isLinked && <span className="tab-badge">연동됨</span>}
+          </button>
+          <button 
             className={`tab-btn ${activeTab === 'activity' ? 'active' : ''}`}
             onClick={() => setActiveTab('activity')}
           >
@@ -115,21 +290,21 @@ function Dashboard() {
                 <div className="stat-card glass-effect">
                   <div className="stat-icon">🔐</div>
                   <div className="stat-content">
-                    <span className="stat-value">{stats.loginCount}</span>
+                    <span className="stat-value">{isLoading ? '-' : stats.loginCount}</span>
                     <span className="stat-label">총 로그인</span>
                   </div>
                 </div>
                 <div className="stat-card glass-effect">
                   <div className="stat-icon">📅</div>
                   <div className="stat-content">
-                    <span className="stat-value">{stats.joinedDays}</span>
+                    <span className="stat-value">{isLoading ? '-' : stats.joinedDays}</span>
                     <span className="stat-label">가입 일수</span>
                   </div>
                 </div>
                 <div className="stat-card glass-effect">
                   <div className="stat-icon">⏰</div>
                   <div className="stat-content">
-                    <span className="stat-value">{stats.lastLogin}</span>
+                    <span className="stat-value">{isLoading ? '-' : formatLastLogin(stats.lastLoginAt)}</span>
                     <span className="stat-label">마지막 로그인</span>
                   </div>
                 </div>
@@ -233,6 +408,168 @@ function Dashboard() {
             </>
           )}
 
+          {/* ==================== 캘린더 탭 ==================== */}
+          {activeTab === 'calendar' && (
+            <section className="calendar-section">
+              {/* Google 캘린더 연동 카드 */}
+              <div className="calendar-connect-card glass-effect">
+                <div className="calendar-connect-header">
+                  <div className="calendar-provider">
+                    <span className="provider-icon">📅</span>
+                    <div className="provider-info">
+                      <h3 className="provider-name">Google Calendar</h3>
+                      <p className="provider-desc">
+                        {googleCalendar.isLinked 
+                          ? '구글 캘린더가 연동되어 있습니다.'
+                          : '구글 캘린더를 연동하여 일정을 확인하세요.'}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="calendar-connect-status">
+                    {googleCalendar.statusLoading ? (
+                      <span className="status-badge loading">확인 중...</span>
+                    ) : googleCalendar.isLinked ? (
+                      <span className="status-badge connected">✓ 연동됨</span>
+                    ) : (
+                      <span className="status-badge disconnected">미연동</span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="calendar-connect-actions">
+                  {googleCalendar.isLinked ? (
+                    <>
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        onClick={fetchGoogleCalendarEvents}
+                        disabled={googleCalendar.loading}
+                      >
+                        {googleCalendar.loading ? '불러오는 중...' : '🔄 일정 새로고침'}
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={handleGoogleDisconnect}
+                        disabled={googleCalendar.loading}
+                        className="disconnect-btn"
+                      >
+                        연동 해제
+                      </Button>
+                    </>
+                  ) : (
+                    <Button
+                      variant="primary"
+                      size="md"
+                      onClick={handleGoogleConnect}
+                      disabled={googleCalendar.loading}
+                      className="google-connect-btn"
+                    >
+                      {googleCalendar.loading ? (
+                        '연동 중...'
+                      ) : (
+                        <>
+                          <span className="btn-icon">🔗</span>
+                          Google 캘린더 연동하기
+                        </>
+                      )}
+                    </Button>
+                  )}
+                </div>
+
+                {/* 에러 메시지 */}
+                {googleCalendar.error && (
+                  <div className="calendar-error">
+                    <span className="error-icon">⚠️</span>
+                    <span className="error-message">{googleCalendar.error}</span>
+                    <button 
+                      className="error-dismiss"
+                      onClick={() => setGoogleCalendar(prev => ({ ...prev, error: null }))}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* 이벤트 목록 */}
+              {googleCalendar.isLinked && (
+                <div className="calendar-events-card glass-effect">
+                  <div className="calendar-events-header">
+                    <h3 className="section-title">
+                      <span className="title-icon">📋</span>
+                      다가오는 일정
+                    </h3>
+                    <span className="events-count">
+                      {googleCalendar.events.length}개의 일정
+                    </span>
+                  </div>
+
+                  <div className="calendar-events-list">
+                    {googleCalendar.loading ? (
+                      <div className="events-loading">
+                        <div className="loading-spinner"></div>
+                        <span>일정을 불러오는 중...</span>
+                      </div>
+                    ) : googleCalendar.events.length === 0 ? (
+                      <div className="events-empty">
+                        <span className="empty-icon">📭</span>
+                        <p className="empty-text">다가오는 일정이 없습니다.</p>
+                        <p className="empty-hint">Google 캘린더에 일정을 추가해보세요!</p>
+                      </div>
+                    ) : (
+                      googleCalendar.events.map((event) => (
+                        <div key={event.id} className="event-item">
+                          <div className="event-indicator"></div>
+                          <div className="event-content">
+                            <h4 className="event-title">
+                              {event.summary || '(제목 없음)'}
+                            </h4>
+                            <div className="event-details">
+                              <span className="event-time">
+                                🕐 {formatEventDuration(event.start, event.end)}
+                              </span>
+                              {event.location && (
+                                <span className="event-location">
+                                  📍 {event.location}
+                                </span>
+                              )}
+                            </div>
+                            {event.description && (
+                              <p className="event-description">
+                                {event.description.length > 100
+                                  ? `${event.description.slice(0, 100)}...`
+                                  : event.description}
+                              </p>
+                            )}
+                          </div>
+                          <div className="event-status">
+                            <span className={`status-dot ${event.status}`}></span>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* 연동 안내 (미연동 시) */}
+              {!googleCalendar.isLinked && !googleCalendar.statusLoading && (
+                <div className="calendar-guide glass-effect">
+                  <h3 className="guide-title">📌 Google 캘린더 연동 안내</h3>
+                  <ul className="guide-list">
+                    <li>위의 "Google 캘린더 연동하기" 버튼을 클릭하세요.</li>
+                    <li>Google 계정으로 로그인 후 권한을 허용해주세요.</li>
+                    <li>연동이 완료되면 이 페이지에서 일정을 확인할 수 있습니다.</li>
+                  </ul>
+                  <p className="guide-note">
+                    ℹ️ 캘린더 읽기 권한만 요청하며, 일정을 수정하거나 삭제하지 않습니다.
+                  </p>
+                </div>
+              )}
+            </section>
+          )}
+
           {activeTab === 'activity' && (
             <section className="activity-full glass-effect">
               <h2 className="section-title">
@@ -282,6 +619,24 @@ function Dashboard() {
                     </div>
                   </div>
                   <Button variant="outline" size="sm">변경</Button>
+                </div>
+                <div className="settings-item">
+                  <div className="settings-info">
+                    <span className="settings-icon">📅</span>
+                    <div className="settings-text">
+                      <span className="settings-label">Google 캘린더 연동</span>
+                      <span className="settings-desc">
+                        {googleCalendar.isLinked ? '연동됨' : '캘린더를 연동하여 일정을 관리하세요'}
+                      </span>
+                    </div>
+                  </div>
+                  <Button 
+                    variant={googleCalendar.isLinked ? 'ghost' : 'outline'} 
+                    size="sm"
+                    onClick={() => setActiveTab('calendar')}
+                  >
+                    {googleCalendar.isLinked ? '관리' : '연동'}
+                  </Button>
                 </div>
                 <div className="settings-item">
                   <div className="settings-info">

@@ -46,9 +46,24 @@ spring:
     deserialization:
       fail-on-unknown-properties: false
 
+  # ==================== Google OAuth2 설정 ====================
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:1091454073679-g8vrdnp7khak5vo2568mgv4po321nigt.apps.googleusercontent.com}
+            client-secret: ${GOOGLE_CLIENT_SECRET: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}
+            scope:
+              - openid
+              - profile
+              - email
+              - https://www.googleapis.com/auth/calendar.readonly
+            redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:8090/api/google/oauth2/callback}
+
 # ==================== 서버 설정 ====================
 server:
-  port: ${SERVER_PORT:8080}
+  port: ${SERVER_PORT:8090}
   servlet:
     context-path: /
     encoding:
@@ -63,7 +78,7 @@ jwt:
     expiration: ${JWT_ACCESS_EXPIRATION:3600}  # 1시간 (초)
   refresh-token:
     secret: ${JWT_REFRESH_SECRET:bWloby1hc3Npc3RhbnQtcmVmcmVzaC10b2tlbi1zZWNyZXQta2V5LWZvci1kZXZlbG9wbWVudC1vbmx5}
-    expiration: ${JWT_REFRESH_EXPIRATION:604800}  # 7일 (초)
+    expiration: ${JWT_REFRESH_EXPIRATION:7200}  # 2시간 (초)
 
 # ==================== CORS 설정 ====================
 app:
@@ -86,15 +101,20 @@ spring:
     activate:
       on-profile: dev
 
+  # 개발 환경 MySQL 설정
+  datasource:
+    url: jdbc:mysql://localhost:3306/miho_assistant?useSSL=false&serverTimezone=Asia/Seoul&characterEncoding=UTF-8&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: root
+    password: 1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
-
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
 
 logging:
   level:
@@ -117,4 +137,5 @@ logging:
   level:
     com.mihoassistant: INFO
     org.hibernate.SQL: WARN
+
 

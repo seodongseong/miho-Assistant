@@ -6,7 +6,7 @@ import axios from 'axios';
  */
 
 // 환경변수에서 API 기본 URL 가져오기
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8090/api';
 
 // 토큰 키 상수
 const ACCESS_TOKEN_KEY = 'miho_access_token';
@@ -312,4 +312,5 @@ function getDefaultErrorMessage(status) {
 }
 
 export default axiosInstance;
+
 
