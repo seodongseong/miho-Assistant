@@ -1,0 +1,225 @@
+🧩 [Miho Assistant 개발 계획 프롬프트]
+
+당신은 Miho Assistant 프로젝트의 테크 리드이다.
+다음 명세를 기준으로 프론트엔드, 백엔드, 배포까지 전체 개발 계획을 구조화하고,
+각 단계별 구현 상세 및 작업 우선순위, 파일 구조, 단계별 산출물을 설계하라.
+
+🎯 프로젝트 개요
+
+서비스명: Miho Assistant
+
+형태:
+
+랜딩 페이지 (React)
+
+회원 시스템 (회원가입/로그인/프로필)
+
+관리자 회원 관리(Admin 콘솔)
+
+나중에 데스크탑 앱(Electron) 다운로드 제공
+
+목적:
+
+풀스택 웹 구조 연습
+
+Spring Security + JPA + DB 설계
+
+React UI/UX 컴포넌트 설계 능력 강화
+
+프론트/백엔드 배포 경험 확보
+
+🧱 구현 범위 (Scope)
+1) 프론트엔드 (React + Vite)
+
+페이지 구성:
+
+/ – 랜딩(홈)
+
+/login – 로그인
+
+/signup – 회원가입
+
+/dashboard – 사용자 홈
+
+/admin/users – 관리자 회원 관리
+
+UI 요구사항:
+
+반응형 레이아웃
+
+공통 컴포넌트(Button, Layout 등)
+
+Axios 인터셉터
+
+라우팅 가드 (권한별 페이지 접근 제한)
+
+2) 백엔드 (Spring Boot)
+
+API 도메인:
+
+Auth: 회원가입, 로그인, 로그아웃
+
+Users: 내 정보, 계정 관리
+
+Admin: 회원 목록 관리, 상태 변경
+
+Security 구조:
+
+Spring Security 6
+
+JWT or 세션 방식 중 하나
+
+/admin/** → ROLE_ADMIN만 접근
+
+/users/** → ROLE_USER 이상 접근
+
+DB 테이블:
+
+User
+
+email, password, nickname
+
+role (USER / ADMIN)
+
+status (ACTIVE / INACTIVE)
+
+createdAt, lastLoginAt
+
+3) 배포
+
+프론트: Vercel (GitHub 자동 빌드)
+
+백엔드: Render 또는 AWS EC2
+
+DB: Render PostgreSQL 또는 AWS RDS(MySQL)
+
+환경변수 관리: .env / Render Dashboard / Vercel Project Settings
+
+🗂 폴더 구조 (초기 설계)
+Frontend
+frontend/
+  src/
+    pages/
+      Home.jsx
+      Login.jsx
+      Signup.jsx
+      Dashboard.jsx
+      AdminUsers.jsx
+    components/
+      Button.jsx
+      Input.jsx
+      Layout.jsx
+    api/
+      axiosInstance.js
+    styles/
+      Home.css
+      globals.css
+  vite.config.js
+  package.json
+
+Backend
+backend/
+  src/main/java/com/mihoassistant/
+    controller/
+    service/
+    repository/
+    domain/
+    config/
+    dto/
+  src/main/resources/
+    application.properties
+
+🛠 개발 단계 & 우선순위
+Phase 1. 프론트 뼈대
+
+Vite React 프로젝트 생성
+
+페이지 라우팅 설정
+
+헤더/네비게이션 구성
+
+Home 랜딩 UI 1차 완성
+
+Phase 2. 회원 시스템 UI
+
+Signup 폼 UI + Validation
+
+Login 폼 UI
+
+대시보드 기본 페이지
+
+Phase 3. 백엔드 구축
+
+Spring Boot 프로젝트 생성
+
+User 엔티티 + Repository + Service
+
+회원가입 API
+
+로그인 API (JWT or 세션)
+
+Spring Security 설정
+
+/users/me API 구현
+
+Phase 4. 프론트 API 연결
+
+axiosInstance 작성
+
+Signup → POST /auth/signup 연결
+
+Login → POST /auth/login 연결
+
+대시보드에서 /users/me 표시
+
+Phase 5. 관리자 기능
+
+Admin: 회원 목록 GET API
+
+Admin UI 테이블 구성
+
+회원 검색/상태 변경(활성/비활성)
+
+관리자 라우팅 가드 추가
+
+Phase 6. 배포
+
+백엔드 Render 배포 & 환경변수 설정
+
+프론트 Vercel 배포
+
+배포된 URL 연결 테스트
+
+README 배포 링크 정리
+
+Phase 7. 이후 확장 로드맵
+
+데스크탑 앱(Electron)
+
+다운로드 버튼 연동 (GitHub Releases)
+
+일정 CRUD 도메인 추가
+
+AI 일정 요약 기능 추가
+
+📘 산출물 리스트(Request Output)
+
+이 프롬프트를 실행하면 다음 산출물을 생성하라:
+
+전체 아키텍처 다이어그램
+
+ERD(User 중심)
+
+REST API 명세서
+
+프론트 UI 와이어프레임
+
+페이지별 기능 정의
+
+커밋 단위 개발 계획
+
+배포 체크리스트
+
+README 틀
+
+

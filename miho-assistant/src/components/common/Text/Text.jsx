@@ -70,3 +70,6 @@ function capitalize(str) {
 export default Text;
 
 
+
+
+
